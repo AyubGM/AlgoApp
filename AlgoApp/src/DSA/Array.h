@@ -5,13 +5,18 @@ namespace AlgoApp
 	class Array
 	{
 	public:
-		static void insertEnd(int arr[], int n, int length, int capacity);
-		static void removeEnd(int arr[], int length);
-		static void insertMiddle(int arr[], int i, int n, int length);
-		static void removeMiddle(int arr[], int i, int length);
-		static void printArr(int arr[], int capacity);
+		~Array();
+		void pushback(int n);
+		void resize();
+		void popback();
+		int get(int i);
+		void insert(int i, int n);
+		void print();
 
-
+	private:
+		int m_Capacity = 2;
+		int m_Length = 0;
+		int* m_Arr = new int[2];
 
 	};
 

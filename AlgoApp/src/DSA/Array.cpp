@@ -2,33 +2,60 @@
 #include <print>
 namespace AlgoApp
 {
-	void Array::insertEnd(int arr[], int n, int length, int capacity)
+	Array::~Array()
 	{
-		if (length < capacity)
-			arr[length] = n;
+		delete[] m_Arr;
 	}
-	void Array::removeEnd(int arr[], int length)
+	void Array::pushback(int n)
 	{
-		if (length == 0)
-			return;
-		arr[length - 1] = 0;
-	}
-	void Array::insertMiddle(int arr[], int i, int n, int length)
-	{
-		for (int index = length - 1; index >= i; index--)
+		if (m_Length == m_Capacity)
 		{
-			arr[index + 1] = arr[index];
+			resize();
 		}
-		arr[i] = n;
+		m_Arr[m_Length++] = n;
 	}
-	void Array::removeMiddle(int arr[], int i, int length)
+	void Array::resize()
 	{
-		for (int index = i; index < length - 1; index++)
-			arr[index] = arr[index + 1];
+		m_Capacity *= 2;
+
+		int* newArr = new int[m_Capacity];
+		for (int i = 0; i < m_Length; i++)
+			newArr[i] = m_Arr[i];
+
+		delete[] m_Arr;
+
+		m_Arr = newArr;
 	}
-	void Array::printArr(int arr[], int capacity)
+
+	void Array::popback()
 	{
-		for (int i = 0; i < capacity; i++)
-			std::print("{}", arr[i]);
+		if (m_Length == 0)
+			return;
+		m_Length--;
 	}
+
+	int Array::get(int i)
+	{
+		if (i < m_Length)
+			return m_Arr[i];
+
+		return -1;
+	}
+
+	void Array::insert(int i, int n)
+	{
+		if (i < m_Length)
+		{
+			m_Arr[i] = n;
+			return;
+		}
+	}
+
+	void Array::print()
+	{
+		for (int i = 0; i < m_Length; i++)
+		std::print("{}", m_Arr[i]);
+	}
+
+
 }
