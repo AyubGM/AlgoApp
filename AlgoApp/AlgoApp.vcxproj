@@ -125,12 +125,15 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\DSA\DLinkedList.cpp" />
     <ClCompile Include="src\DSA\LinkedList.cpp" />
     <ClCompile Include="src\AlgoApp.cpp" />
     <ClCompile Include="src\DSA\Array.cpp" />
     <ClCompile Include="src\Utils\ArrayUtils.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\DSA\DLinkedList.h" />
+    <ClInclude Include="src\DSA\DNode.h" />
     <ClInclude Include="src\DSA\LinkedList.h" />
     <ClInclude Include="src\DSA\Array.h" />
     <ClInclude Include="src\DSA\Node.h" />
